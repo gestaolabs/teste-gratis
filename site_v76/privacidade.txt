@@ -1,0 +1,180 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--mata:#1f3a68;--folha:#2e5490;--terra:#b4441f;--sol:#f2b632;--papel:#fbf8f1;--branco:#fff;--areia:#f1ece1;--tinta:#13223d;--cinza:#4f5b54;--linha:rgba(22,36,29,.12);
+--arco:linear-gradient(100deg,#f8a978 0%,#f5d36e 26%,#a9d99b 52%,#93c9ec 76%,#c3aef3 100%);
+--display:"Bricolage Grotesque","Arial Black",sans-serif;--body:"Figtree","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--papel);color:var(--tinta);font-family:var(--body);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(2.2rem,4.6vw,3.6rem)}
+h2{font-weight:800;font-size:clamp(1.35rem,2.4vw,1.75rem)}
+h3{font-weight:700;font-size:1.08rem}
+p{margin:0}
+a{color:var(--folha);font-weight:600}
+a:focus-visible,button:focus-visible{outline:3px solid #2b76ad;outline-offset:3px}
+.top{background:var(--papel);padding-block:52px 56px;position:relative;overflow:hidden;isolation:isolate}
+.top::before{content:"";position:absolute;z-index:-1;width:560px;height:560px;right:-120px;top:-200px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(245,211,110,.55),transparent 62%),radial-gradient(circle at 70% 60%,rgba(147,201,236,.5),transparent 60%);filter:blur(6px)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--arco)}
+.marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);justify-self:start}
+.marca img{width:44px;height:44px;border-radius:50%}
+.marca b{font-family:var(--display);font-weight:800;font-size:1.1rem;background:linear-gradient(90deg,#b4441f,#d98a1f,#4c8c3c,#2b76ad,#7a5cc9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca span{font-size:.92rem;color:var(--cinza);font-weight:500}
+.top .tag{justify-self:start;background:#fff;border-radius:999px;padding:7px 14px;color:var(--terra);box-shadow:0 8px 20px -14px rgba(19,34,61,.45)}
+.top .wrap{display:grid;gap:16px}
+.top .lede{font-size:1.15rem;max-width:62ch}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px}
+.top .meta span{background:#fff;border-radius:999px;padding:6px 14px;font-size:.88rem}
+.corpo{padding-block:48px 72px}
+.corpo .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}
+nav.indice{position:sticky;top:16px;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px}
+nav.indice ol{margin:10px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:.9rem}
+nav.indice a{font-weight:500;color:var(--tinta);text-decoration:none}
+nav.indice a:hover{text-decoration:underline}
+.secoes{display:grid;gap:18px;min-width:0}
+section.bl{background:#fff;border:1px solid var(--linha);border-radius:24px;padding:26px 28px;display:grid;gap:12px;scroll-margin-top:16px}
+section.bl>h2{display:flex;gap:12px;align-items:baseline}
+section.bl>h2 i{font-style:normal;font-family:var(--mono);font-size:.8rem;color:var(--terra);flex:none}
+section.bl p,section.bl li{color:#2b3530}
+section.bl ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.tab{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--linha)}
+th{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza);font-weight:500;background:var(--areia)}
+.nota{background:var(--areia);border-radius:14px;padding:14px 16px;font-size:.94rem}
+.contato{background:var(--mata);color:#fff;border:0}
+.contato p,.contato li{color:rgba(255,255,255,.9)!important}
+.contato a{color:#fff}
+.contato .mail{font-family:var(--mono);font-size:1rem;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px;display:inline-block;user-select:all}
+.preencher{background:#fde9c8;color:#7a4a08;border-radius:4px;padding:0 6px;font-weight:600}
+@media (max-width:860px){.corpo .wrap{grid-template-columns:1fr}nav.indice{position:static}}
+@media (max-width:520px){section.bl{padding:20px 18px}body{font-size:17px}}
+/*labs-a11y*/.wrap{width:min(1320px,100% - 10vw)!important}body{font-size:clamp(20px,.5vw + 13px,23px)!important;color:#1b2536}.mono,.top .meta span,section.bl>h2 i{font-size:.95rem!important}h2{font-size:clamp(1.7rem,2.4vw,2.2rem)!important}h3{font-size:1.4rem!important}.marca b{font-size:1.25rem!important}.marca span{font-size:1.05rem!important}.top .lede{font-size:clamp(1.35rem,1.5vw,1.7rem)!important}nav.indice ol{font-size:1.15rem!important;line-height:1.7}table{font-size:1.1rem!important}th{font-size:.95rem!important}.nota{font-size:1.1rem!important}.contato .mail{font-size:1.25rem!important}:focus-visible{outline:3px solid #13223d!important;outline-offset:3px}</style></head><body>
+
+<header class="top"><div class="wrap">
+  <a class="marca" href="https://www.laboratorioacaosocial.com" target="_blank" rel="noopener"><img src="data:image/webp;base64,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" alt="" width="44" height="44"><b>LABS</b><span>Laboratório de Ação Social</span></a>
+  <span class="mono tag">Privacidade</span>
+  <h1>Privacidade e proteção de dados</h1>
+  <p class="lede">Como o LABS cuida dos dados de quem visita o site, baixa materiais da Biblioteca, faz o autodiagnóstico ou usa a Plataforma LABS. Escrevemos em linguagem simples, seguindo a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+  <div class="meta"><span>Atualizada em dezembro de 2026</span><span>Contato: equipe@laboratorioacaosocial.com</span></div>
+</div></header>
+
+<main class="corpo"><div class="wrap">
+<nav class="indice" aria-label="Nesta página">
+  <span class="mono">Nesta página</span>
+  <ol>
+    <li><a href="#quem">Quem cuida dos dados?</a></li>
+    <li><a href="#quais">Quais dados coletamos?</a></li>
+    <li><a href="#para">Para que usamos os dados?</a></li>
+    <li><a href="#plataforma">Como ficam os dados na Plataforma LABS?</a></li>
+    <li><a href="#ia">Como a Lumi usa os dados?</a></li>
+    <li><a href="#compartilha">Com quem compartilhamos?</a></li>
+    <li><a href="#guarda">Por quanto tempo guardamos?</a></li>
+    <li><a href="#seguranca">Como protegemos os dados?</a></li>
+    <li><a href="#direitos">Quais são os seus direitos?</a></li>
+    <li><a href="#navegador">E os cookies do navegador?</a></li>
+    <li><a href="#mudancas">E se esta política mudar?</a></li>
+  </ol>
+</nav>
+
+<div class="secoes">
+
+<section class="bl" id="quem"><h2><i>01</i>Quem cuida dos dados?</h2>
+  <p>O responsável pelos dados coletados neste site e na Plataforma LABS é o <b>LABS – Laboratório de Ação Social</b>, nome de atuação da empresa de Liane Magali Preuss, inscrita no CNPJ sob o nº 32.095.741/0001-90. Na linguagem da LGPD, o LABS é o <b>controlador</b> desses dados, ou seja, quem decide como eles são usados.</p>
+  <p>Para qualquer assunto sobre seus dados, escreva para <b>equipe@laboratorioacaosocial.com</b>. Esse é também o canal do encarregado, a pessoa que responde por qualquer assunto sobre dados.</p>
+</section>
+
+<section class="bl" id="quais"><h2><i>02</i>Quais dados coletamos?</h2>
+  <p>Só pedimos o que precisamos para cada coisa que você faz no site.</p>
+  <div class="tab"><table>
+    <thead><tr><th>Quando</th><th>O que pedimos</th></tr></thead>
+    <tbody>
+      <tr><td>Baixar materiais da Biblioteca</td><td>Nome, e-mail, perfil (por exemplo, coletivo, associação, MEI), área cultural, cidade e UF, experiência com editais, do que mais precisa, organização (opcional) e se quer receber a newsletter ou conversar com a equipe.</td></tr>
+      <tr><td>Fazer o autodiagnóstico</td><td>Dados de contato e as respostas sobre a sua organização, usados para preparar a conversa com a equipe.</td></tr>
+      <tr><td>Testar ou assinar a Plataforma LABS</td><td>Nome e e-mail de quem acessa, dados da organização ou do proponente e o que a equipe registra no dia a dia (ver a seção 4).</td></tr>
+      <tr><td>Falar com a equipe</td><td>O que você nos enviar por e-mail, WhatsApp ou Instagram.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Não pedimos dados sensíveis, como saúde, religião ou orientação sexual, em nenhum formulário do site.</p>
+</section>
+
+<section class="bl" id="para"><h2><i>03</i>Para que usamos os dados?</h2>
+  <ul>
+    <li><b>Liberar os materiais da Biblioteca</b> e conhecer quem faz cultura pelo Brasil, para preparar os próximos materiais.</li>
+    <li><b>Enviar a newsletter</b>, só se você marcou essa opção. Você pode sair da lista a qualquer momento.</li>
+    <li><b>Entrar em contato</b>, quando você pediu uma conversa ou fez o autodiagnóstico.</li>
+    <li><b>Prestar o serviço contratado</b>: dar acesso à Plataforma LABS, enviar o código de confirmação do primeiro acesso, dar suporte e emitir cobranças.</li>
+    <li><b>Cumprir obrigações legais</b>, como guardar registros fiscais.</li>
+  </ul>
+  <p class="nota">As bases legais, que são os motivos que a lei aceita para usar um dado, são, conforme o caso, o seu consentimento, a execução do contrato com a sua organização, o cumprimento de obrigação legal e o legítimo interesse do LABS em melhorar seus materiais e serviços (art. 7º da LGPD). <b>Não vendemos nem alugamos dados.</b></p>
+</section>
+
+<section class="bl" id="plataforma"><h2><i>04</i>Como ficam os dados na Plataforma LABS?</h2>
+  <p>Na Plataforma LABS, cada organização guarda seus documentos e registros de trabalho: certidões, documentos institucionais e de representantes, projetos, orçamentos, notas fiscais, listas de presença, fotos e relatos das atividades.</p>
+  <p>Sobre esses conteúdos, quem decide o que entra e para que serve é a <b>organização cliente</b>, que é a controladora. O LABS atua como <b>operador</b>: guarda e processa esses dados só para prestar o serviço, seguindo as instruções da organização.</p>
+  <ul>
+    <li><b>Participantes das atividades.</b> Fotos, listas de presença e relatos podem identificar pessoas. Cabe à organização ter a autorização de uso de imagem e informar os participantes.</li>
+    <li><b>Crianças e adolescentes.</b> Dados de menores de 18 anos só devem entrar com o consentimento de um dos pais ou responsável e no melhor interesse da criança e do adolescente (art. 14 da LGPD e Estatuto da Criança e do Adolescente). Recomendamos registrar só o necessário para a prestação de contas.</li>
+    <li><b>Menos é mais.</b> Sugerimos não subir documentos que o projeto não exige, como laudos de saúde, quando a prova pode ser feita de outra forma.</li>
+  </ul>
+</section>
+
+<section class="bl" id="ia"><h2><i>05</i>Como a Lumi usa os dados?</h2>
+  <p>A Lumi, assistente de inteligência artificial da Plataforma LABS, lê editais, certidões, notas fiscais e registros para resumir, conferir prazos e ajudar a montar relatórios. Para isso, esses conteúdos são processados por serviços de inteligência artificial contratados pelo LABS, apenas para a tarefa pedida.</p>
+  <p>O LABS não usa os conteúdos das organizações para treinar modelos de inteligência artificial. Se quiser saber qual serviço processa os seus dados e como ele os guarda, escreva para <b>equipe@laboratorioacaosocial.com</b>.</p>
+  <p>As sugestões da Lumi são um apoio. A decisão e a revisão final ficam sempre com a equipe da organização.</p>
+</section>
+
+<section class="bl" id="compartilha"><h2><i>06</i>Com quem compartilhamos?</h2>
+  <ul>
+    <li><b>Fornecedores de tecnologia</b> que hospedam o site, a Plataforma LABS, os arquivos e os e-mails, e os serviços de inteligência artificial. Eles só tratam os dados para prestar esse serviço ao LABS.</li>
+    <li><b>Autoridades</b>, quando houver obrigação legal ou ordem judicial.</li>
+    <li><b>Financiadores e órgãos públicos</b>: o LABS não envia dados a financiadores nem a órgãos públicos. A organização baixa o relatório e envia ela mesma.</li>
+  </ul>
+  <p>Alguns desses fornecedores mantêm servidores fora do Brasil. Nesses casos, a transferência segue as regras da LGPD (art. 33), com fornecedores que oferecem garantias de proteção de dados.</p>
+</section>
+
+<section class="bl" id="guarda"><h2><i>07</i>Por quanto tempo guardamos?</h2>
+  <ul>
+    <li><b>Cadastro da Biblioteca e newsletter:</b> até você pedir a exclusão ou sair da lista.</li>
+    <li><b>Autodiagnóstico e conversas:</b> pelo tempo necessário para o atendimento e o relacionamento com a organização.</li>
+    <li><b>Teste grátis de 30 dias:</b> o que a organização registrou fica guardado por 30 dias depois do fim do teste. Se assinar nesse tempo, tudo continua. Sem assinatura, os dados são apagados automaticamente depois dos 30 dias.</li>
+    <li><b>Plataforma:</b> enquanto a assinatura estiver ativa. Depois do cancelamento, a organização tem <b>90 dias</b> para baixar seus arquivos. Em seguida, os dados são apagados, exceto o que a lei obriga a guardar.</li>
+  </ul>
+  <p class="nota">A guarda de documentos de prestação de contas exigida por editais e convênios é responsabilidade da organização. Baixe seus arquivos antes de encerrar a assinatura.</p>
+</section>
+
+<section class="bl" id="seguranca"><h2><i>08</i>Como protegemos os dados?</h2>
+  <p>Cada pessoa entra com o próprio e-mail e uma senha. No primeiro acesso, enviamos um código ao e-mail para confirmar que é ela. Cada organização vê apenas os próprios dados. Usamos conexões criptografadas e serviços de nuvem com controles de acesso. Nenhum sistema é totalmente imune a falhas. Se acontecer um incidente que possa trazer risco ou dano relevante, avisaremos as pessoas afetadas e a Autoridade Nacional de Proteção de Dados (ANPD), como a lei determina.</p>
+</section>
+
+<section class="bl contato" id="direitos"><h2><i style="color:var(--sol)">09</i>Quais são os seus direitos?</h2>
+  <p>Pela LGPD (art. 18), você pode pedir a qualquer momento:</p>
+  <ul>
+    <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+    <li>correção de dados incompletos ou desatualizados;</li>
+    <li>exclusão dos dados tratados com o seu consentimento, ou retirada do consentimento;</li>
+    <li>informação sobre com quem compartilhamos;</li>
+    <li>portabilidade dos dados para outro serviço.</li>
+  </ul>
+  <p>Para pedir, escreva para:</p>
+  <p><span class="mail">equipe@laboratorioacaosocial.com</span></p>
+  <p>Respondemos em até 15 dias. Se você não ficar satisfeito com a resposta, pode procurar a ANPD pelo site gov.br/anpd.</p>
+  <p>Se os seus dados estão na Plataforma LABS porque você participa de um projeto de uma organização cliente, o pedido também pode ser feito diretamente a ela.</p>
+</section>
+
+<section class="bl" id="navegador"><h2><i>10</i>E os cookies do navegador?</h2>
+  <p>O site é hospedado no Google Sites, que pode usar cookies técnicos para funcionar. O LABS não usa cookies de publicidade.</p>
+  <p>Na Biblioteca, o seu navegador guarda uma marcação de que os downloads já foram liberados e as suas escolhas de leitura (tamanho do texto e alto contraste). Essas informações ficam só no seu aparelho e não são enviadas ao LABS. Você pode apagá-las limpando os dados do navegador.</p>
+</section>
+
+<section class="bl" id="mudancas"><h2><i>11</i>E se esta política mudar?</h2>
+  <p>Podemos atualizar esta política quando mudarem os serviços ou a lei. A data no topo da página mostra a versão em vigor. Mudanças importantes serão avisadas por e-mail às organizações assinantes.</p>
+</section>
+
+</div>
+</div></main>
+</body></html>
