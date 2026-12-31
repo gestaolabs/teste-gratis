@@ -26,10 +26,29 @@
     fetch(EXEC, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({fn:fn, args:args})})
       .then(function(r){ return r.json(); })
       .then(function(j){
-        if (j && j.ok) { if (ok) ok(j.r); }
+        if (j && j.ok) { if (paraConsultor(j.r)) return; if (ok) ok(j.r); }
         else if (falha) falha(new Error((j && j.erro) || FALHOU));
       })
       .catch(function(){ if (falha) falha(new Error(FALHOU)); });
+  }
+
+  /* Quem usa o ambiente do consultor vai para a página dele (consultor/), que não mistura dados de organizações.
+     Com ?org=1 (link "Abrir minha organização" de lá) a pessoa fica aqui, na organização dela. */
+  var CHAVE = 'labs20-teste-chave', NA_ORG = /[?&]org=1/.test(location.search);
+  function paraConsultor(r){
+    if (!r || r.cons !== true || (NA_ORG && !r.soCons)) return false;
+    try { if (r.chave) localStorage.setItem(CHAVE, r.chave); } catch (e) { return false; }
+    location.replace('consultor/');
+    return true;
+  }
+  /* No cadastro, "Cuido de vários projetos" ganha a porta do consultor. O resto da página fica como está. */
+  function portaDoConsultor(){
+    var b = document.querySelector('[data-perfil="emp"]');
+    if (!b || document.getElementById('porta-cons')) return;
+    var n = document.createElement('button');
+    n.type = 'button'; n.id = 'porta-cons'; n.className = b.className; n.textContent = 'Sou consultor ou consultora';
+    n.onclick = function(){ location.href = 'consultor/?novo=1'; };
+    b.parentNode.appendChild(n);
   }
 
   /* Imita google.script.run: qualquer função chamada vira um POST.
@@ -59,6 +78,7 @@
       ligarServidor();
       document.write(html);
       document.close();
+      new MutationObserver(portaDoConsultor).observe(document.documentElement, {childList:true, subtree:true});
     })
     .catch(erro);
 })();
