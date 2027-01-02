@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Versão 3.0 da Plataforma LABS, em teste. Os dados daqui são separados da versão em uso.">
+<title>Plataforma LABS 3.0 · versão de teste</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;background:#FBF8F2;color:#1f3a68;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:0 16px;font-size:1.2rem}
+  a{color:#1f3a68}
+</style>
+</head>
+<body>
+<p id="carregando">Abrindo a versão 3.0 da Plataforma LABS, em teste...</p>
+<script>
+/* Versão 3.0 (teste) da Plataforma LABS. Usa o ambiente em que a 2.0 foi testada: código, planilha e arquivos próprios.
+   A versão em produção é o index.html da raiz.
+   Busca a página da plataforma (Apps Script, ?raw=1) e responde às chamadas
+   google.script.run por POST ao mesmo endereço (doPost/TESTE_API no Código.gs).
+   Em endereço próprio, o navegador guarda o acesso: F5 e "Lembrar deste aparelho" funcionam. */
+(function(){
+  var EXEC = 'https://script.google.com/macros/s/AKfycbxFsdIlIJjrYltI6RXzxN2y5AoUfqNuRwI4_WaL3JNC3-EuXQTY1uesmqspdqgRWPgi/exec';
+  var FALHOU = 'A conexão falhou. Tente de novo em instantes.';
+
+  function chamar(fn, args, ok, falha){
+    fetch(EXEC, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({fn:fn, args:args})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && j.ok) { if (ok) ok(j.r); }
+        else if (falha) falha(new Error((j && j.erro) || FALHOU));
+      })
+      .catch(function(){ if (falha) falha(new Error(FALHOU)); });
+  }
+
+  /* Imita google.script.run: qualquer função chamada vira um POST.
+     Quem decide o que pode ser chamado é a lista TESTE_API no servidor. */
+  function runner(ok, falha){
+    return new Proxy({}, {get:function(_, nome){
+      if (nome === 'withSuccessHandler') return function(f){ return runner(f, falha); };
+      if (nome === 'withFailureHandler') return function(f){ return runner(ok, f); };
+      if (nome === 'withUserObject') return function(){ return runner(ok, falha); };
+      return function(){ chamar(String(nome), [].slice.call(arguments), ok, falha); };
+    }});
+  }
+  function ligarServidor(){ window.google = {script:{run:runner(null, null)}}; }
+
+  function erro(){
+    document.getElementById('carregando').innerHTML =
+      'Não consegui abrir a versão 3.0 agora.<br><a href="">Tentar de novo</a> ou fale com a equipe: ' +
+      '<a href="https://wa.me/5562985790297">WhatsApp</a>.';
+  }
+
+  ligarServidor();
+  fetch(EXEC + '?raw=1')
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(html){
+      if (html.indexOf('<') < 0) throw new Error('vazio');
+      /* Enquanto a página do ambiente de teste ainda disser "2.0", o nome é trocado aqui. */
+      html = html.replace('<title>Plataforma LABS 2.0 · versão de teste</title>', '<title>Plataforma LABS 3.0 · versão de teste</title>')
+        .replace('<b>Versão 2.0, em teste.</b> Os dados daqui são separados: nada muda na versão atual.', '<b>Versão 3.0, em teste.</b> Os dados daqui são separados: nada muda na versão em uso.')
+        .replace('>Abrir a versão atual</a>', '>Abrir a versão em uso</a>')
+        .replace('Versão 2.0 · teste', 'Versão 3.0 · teste')
+        .replace("VER69='2.0'", "VER69='3.0'");
+      document.open();
+      ligarServidor();
+      document.write(html);
+      document.close();
+    })
+    .catch(erro);
+})();
+</script>
+</body>
+</html>
